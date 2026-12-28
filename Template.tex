@@ -1,0 +1,36 @@
+% !TeX program = pdflatex
+\documentclass[11pt,letterpaper]{article}
+\usepackage{quickguide}
+\GuideSetup{Product name}{Procedure guide}{\today}
+% \graphicspath{{images/}}
+% \definecolor{accent}{HTML}{006D71}
+
+\begin{document}
+\GuidePage{How to complete the task}
+\GuideWarning{Describe any conditions that must be met before starting.}
+List the tools, files or materials the reader needs.
+
+% Replace the placeholder with \GuidePhoto{example_photo.png}.
+\GuideStep{Prepare the equipment}{
+  Describe the first action and where to find the part or control.
+  \par\medskip
+  Explain how to check that everything is ready.
+}{\GuidePlaceholder{Equipment photo}}
+
+\GuideStep{Perform the task}{
+  Tell the reader which button to press. Use bold for labels such as
+  \textbf{Apply} or \textbf{Cancel}.
+}{\GuidePlaceholder{Screen or detail photo}}
+
+% An empty third argument gives the instructions the full width.
+\GuideStep{Check the result}{
+  Describe what success looks like and what to do next.
+}{}
+
+% To start another page here, uncomment the following line.
+% \GuidePage{Resolve common problems}
+\GuideSection{Troubleshooting}
+\GuideIssue{First symptom}{Describe the likely cause and the first check to make.}
+\GuideIssue{Second symptom}{Give the reader a specific action and explain when to stop.}
+\textbf{Still having trouble?} Add support contact information here.
+\end{document}

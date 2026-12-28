@@ -1,0 +1,45 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{quickguide}[2026/12/28 Illustrated procedure guides]
+\RequirePackage[left=46bp,right=46bp,top=44bp,bottom=62bp,footskip=29bp]{geometry}
+\RequirePackage{graphicx,xcolor,fancyhdr,lastpage}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{172F43}
+\definecolor{accent}{HTML}{006D71}
+\definecolor{rulecolor}{HTML}{B9CED1}
+\definecolor{muted}{HTML}{496070}
+\definecolor{caution}{HTML}{963E0B}
+\newcommand{\GuideSetup}[3]{\def\qgProduct{#1}\def\qgName{#2}\def\qgDate{#3}}
+\GuideSetup{Product}{Quick guide}{\today}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}\qgProduct\quad / \quad\qgName}
+\fancyfoot[R]{\small\color{muted}\qgDate\qquad\textbf{\thepage\ / \pageref{LastPage}}}
+\AtBeginDocument{\color{ink}\raggedright\setlength{\parindent}{0pt}}
+\newcommand{\GuidePage}[1]{\clearpage
+  {\color{accent}\bfseries\small\MakeUppercase{\qgProduct}\hfill\MakeUppercase{\qgName}\par}
+  \vspace{8bp}{\fontsize{27}{31}\selectfont\bfseries #1\par}\vspace{6bp}}
+\newcommand{\GuideWarning}[1]{\par{\color{caution}\bfseries #1\par}}
+\newcommand{\qgSpace}{\par\vskip 5bp plus 1fill}
+\newcommand{\GuideRule}{\qgSpace\nointerlineskip{\color{rulecolor}\hrule height .65pt}\nobreak\qgSpace}
+\newcounter{guidestep}
+\newcommand{\qgHead}[1]{\refstepcounter{guidestep}%
+  {\fontsize{15}{18}\selectfont\bfseries
+  \textcolor{accent}{\ifnum\value{guidestep}<10 0\fi\theguidestep}\enspace #1\par}\vspace{5bp}}
+% Leave the third argument empty for a full-width text step.
+\newcommand{\GuideStep}[3]{\GuideRule\noindent
+  \if\relax\detokenize{#3}\relax
+    \begin{minipage}{\linewidth}\raggedright\qgHead{#1}#2\end{minipage}%
+  \else
+    \begin{minipage}[c]{.475\linewidth}\raggedright\qgHead{#1}#2\end{minipage}\hfill
+    \begin{minipage}[c]{.476\linewidth}\centering #3\end{minipage}%
+  \fi\par}
+\newcommand{\GuidePhoto}[2][165bp]{\includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}}
+\newcommand{\GuidePlaceholder}[1]{\begingroup\setlength{\fboxsep}{0pt}%
+  \colorbox{rulecolor!35}{\parbox[c][82bp][c]{\linewidth}{\centering\color{muted}#1}}\endgroup}
+\newcommand{\GuideSection}[1]{\GuideRule{\fontsize{19}{22}\selectfont\bfseries #1\par}\nobreak\qgSpace}
+\newcommand{\GuideIssue}[2]{\noindent
+  \begin{minipage}[t]{.30\linewidth}\raggedright\bfseries #1\end{minipage}\hfill
+  \begin{minipage}[t]{.66\linewidth}\raggedright #2\end{minipage}\par\GuideRule}
+\AtEndDocument{\par\vfill}
